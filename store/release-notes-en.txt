@@ -1,4 +1,6 @@
+Meet Little Wanderer — a quiet app about Voyager 1, the farthest human-made object.
+
+• 2×1 home screen widget: distance and signal time
+• Adjustable widget background transparency
 • English and Russian interface
-• 2×1 widget with the probe icon: distance, "billion km" and signal time
-• Widget background transparency (20–100%), set on add or by long-pressing
-• Each widget instance keeps its own transparency
+• Illustrated flight scene and mission history
