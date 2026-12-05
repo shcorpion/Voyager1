@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маленький странник — приложение о Вояджере 1</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 70% 30%, #1a2440, #0b1120 60%);
+    color: #f7f3e8;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 640px; padding: 48px 24px; text-align: center; }
+  img { width: 128px; height: 128px; border-radius: 28px; margin-bottom: 20px; }
+  h1 { font-size: 32px; margin: 0 0 10px; letter-spacing: -0.5px; }
+  p { color: #c9cfdb; font-size: 17px; }
+  .links { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  a {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 14px;
+    background: #a5e5ce;
+    color: #080c18;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a.secondary { background: transparent; color: #a5e5ce; border: 1px solid #293249; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="Иконка приложения «Маленький странник»">
+  <h1>Маленький странник</h1>
+  <p>
+    Расстояние до Земли, скорость и время сигнала «Вояджера-1» — и виджет 2×1 для главного экрана.
+  </p>
+  <div class="links">
+    <a href="https://github.com/shcorpion/Voyager1">Исходный код</a>
+    <a class="secondary" href="privacy-policy.html">Политика конфиденциальности</a>
+  </div>
+</main>
+</body>
+</html>

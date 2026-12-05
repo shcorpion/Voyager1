@@ -8,3 +8,9 @@
 .externalNativeBuild/
 .cxx/
 app/build/
+
+# Ключи подписи и пароли — только локально
+/keystore.properties
+/keystore/
+*.jks
+*.keystore
