@@ -30,8 +30,7 @@ AAB после сборки: `app/build/outputs/bundle/release/app-release.aab`.
 ## Публикация
 
 Пошаговый чек-лист — [docs/publishing.md](docs/publishing.md).
-Политика конфиденциальности — [docs/privacy-policy.html](docs/privacy-policy.html)
-(публикуется на GitHub Pages).
+Политика конфиденциальности — [shcorpion.github.io/Voyager1/privacy-policy.html](https://shcorpion.github.io/Voyager1/privacy-policy.html).
 
 ## Данные
 
