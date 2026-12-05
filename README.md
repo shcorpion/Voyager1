@@ -5,7 +5,7 @@
 - `app/` — Android-приложение (Kotlin + Jetpack Compose).
 - `store/` — ассеты и тексты для Google Play (иконка, feature graphic, скриншоты, описание).
 - `docs/` — политика конфиденциальности и инструкция по публикации.
-- `tools/render_store_assets.py` — рендер иконки и feature graphic из векторных drawable.
+- `tools/` — рендер store-ассетов и скрипт публикации AAB в Google Play.
 
 ## Сборка
 

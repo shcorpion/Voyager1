@@ -14,3 +14,7 @@ app/build/
 /keystore/
 *.jks
 *.keystore
+
+# Ключ Play Developer API
+/play-service-account.json
+*-service-account.json

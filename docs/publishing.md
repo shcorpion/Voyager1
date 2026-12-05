@@ -120,6 +120,22 @@ Play Developer API умеет загружать AAB и управлять тр�
 `gradle-play-publisher`, `fastlane supply` или прямые вызовы API). Сам аккаунт, верификация,
 первая публикация и ревью остаются за вами.
 
+### Готовый скрипт в репозитории
+
+`tools/play/publish.mjs` — загрузка AAB без сторонних зависимостей:
+
+```bash
+node tools/play/publish.mjs --list                       # показать треки
+node tools/play/publish.mjs \
+  --aab app/build/outputs/bundle/release/app-release.aab \
+  --track internal --notes store/release-notes-ru.txt     # внутреннее тестирование
+node tools/play/publish.mjs --aab ... \
+  --track production --status inProgress --fraction 0.1   # поэтапный production
+```
+
+Ключ кладётся в `keystore/play-service-account.json` (в `.gitignore`) или задаётся через
+`PLAY_SERVICE_ACCOUNT`. Подробная настройка доступа — [tools/play/README.md](../tools/play/README.md).
+
 ## 10. Проверка перед загрузкой
 
 - [ ] `versionCode` больше предыдущего.
