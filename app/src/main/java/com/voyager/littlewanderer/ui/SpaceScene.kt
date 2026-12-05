@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.voyager.littlewanderer.R
 import com.voyager.littlewanderer.ui.theme.Gold
 import com.voyager.littlewanderer.ui.theme.Mint
 import com.voyager.littlewanderer.ui.theme.Muted
@@ -124,21 +126,29 @@ fun SpaceScene(modifier: Modifier = Modifier) {
             color = Muted,
         )
     }
-    val earthLabel = remember(textMeasurer, labelStyle) {
-        textMeasurer.measure(AnnotatedString("ЗЕМЛЯ"), labelStyle)
+    val earthText = stringResource(R.string.scene_earth)
+    val probeText = stringResource(R.string.scene_probe)
+    val hintText = stringResource(R.string.scene_hint)
+    val greetingText = stringResource(R.string.scene_greeting)
+    val idleDescription = stringResource(R.string.scene_cd_idle)
+    val greetingDescription = stringResource(R.string.scene_cd_greeting)
+    val greetingAction = stringResource(R.string.scene_action_greeting)
+
+    val earthLabel = remember(textMeasurer, labelStyle, earthText) {
+        textMeasurer.measure(AnnotatedString(earthText), labelStyle)
     }
-    val probeLabel = remember(textMeasurer, labelStyle) {
-        textMeasurer.measure(AnnotatedString("VOYAGER 1"), labelStyle)
+    val probeLabel = remember(textMeasurer, labelStyle, probeText) {
+        textMeasurer.measure(AnnotatedString(probeText), labelStyle)
     }
-    val hintLabel = remember(textMeasurer) {
+    val hintLabel = remember(textMeasurer, hintText) {
         textMeasurer.measure(
-            AnnotatedString("коснись Вояджера"),
+            AnnotatedString(hintText),
             TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 10.sp, color = Muted),
         )
     }
-    val greetingLabel = remember(textMeasurer) {
+    val greetingLabel = remember(textMeasurer, greetingText) {
         textMeasurer.measure(
-            AnnotatedString("Привет, Земля!"),
+            AnnotatedString(greetingText),
             TextStyle(
                 fontFamily = FontFamily.SansSerif,
                 fontWeight = FontWeight.SemiBold,
@@ -161,12 +171,8 @@ fun SpaceScene(modifier: Modifier = Modifier) {
             .background(Color(0xFF0D1324))
             .border(1.dp, Color(0xFF242D43), RoundedCornerShape(28.dp))
             .semantics {
-                contentDescription = if (greeted) {
-                    "Вояджер улыбается и передаёт: Привет, Земля!"
-                } else {
-                    "Вояджер 1 летит в звёздном небе недалеко от Земли"
-                }
-                onClick(label = "Передать привет от Вояджера") {
+                contentDescription = if (greeted) greetingDescription else idleDescription
+                onClick(label = greetingAction) {
                     greeted = true
                     true
                 }
@@ -330,7 +336,8 @@ fun SpaceScene(modifier: Modifier = Modifier) {
                     .background(Mint),
             )
             Text(
-                text = "  МЕЖЗВЁЗДНЫЙ КОСМОС",
+                text = stringResource(R.string.scene_region),
+                modifier = Modifier.padding(start = 6.dp),
                 color = Muted,
                 fontSize = 9.sp,
                 fontWeight = FontWeight.Medium,
@@ -338,7 +345,7 @@ fun SpaceScene(modifier: Modifier = Modifier) {
             )
         }
         Text(
-            text = "иллюстрация • не в масштабе",
+            text = stringResource(R.string.scene_scale_note),
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = 16.dp, bottom = 12.dp),

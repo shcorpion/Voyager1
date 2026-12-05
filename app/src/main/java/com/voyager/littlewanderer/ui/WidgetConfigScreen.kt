@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -81,7 +82,7 @@ fun WidgetConfigScreen(
                 .padding(22.dp),
         ) {
             Text(
-                text = "ВИДЖЕТ 2×1",
+                text = stringResource(R.string.widget_size_label),
                 color = Lilac,
                 fontSize = 9.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -89,7 +90,9 @@ fun WidgetConfigScreen(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text = if (isNewWidget) "Добавление виджета" else "Настройки виджета",
+                text = stringResource(
+                    if (isNewWidget) R.string.widget_config_add_title else R.string.widget_config_settings_title,
+                ),
                 color = StarWhite,
                 fontSize = 23.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -100,7 +103,7 @@ fun WidgetConfigScreen(
             Spacer(Modifier.height(20.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "Прозрачность фона",
+                    text = stringResource(R.string.widget_transparency_label),
                     modifier = Modifier.weight(1f),
                     color = StarWhite,
                     fontSize = 14.sp,
@@ -128,8 +131,16 @@ fun WidgetConfigScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Прозрачнее", color = Muted.copy(alpha = 0.8f), fontSize = 10.sp)
-                Text("Плотнее", color = Muted.copy(alpha = 0.8f), fontSize = 10.sp)
+                Text(
+                    text = stringResource(R.string.widget_transparency_more),
+                    color = Muted.copy(alpha = 0.8f),
+                    fontSize = 10.sp,
+                )
+                Text(
+                    text = stringResource(R.string.widget_transparency_less),
+                    color = Muted.copy(alpha = 0.8f),
+                    fontSize = 10.sp,
+                )
             }
             Spacer(Modifier.height(22.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -142,7 +153,7 @@ fun WidgetConfigScreen(
                     border = BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = StarWhite),
                 ) {
-                    Text("Отмена", fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.action_cancel), fontWeight = FontWeight.Medium)
                 }
                 Button(
                     onClick = { onConfirm(backgroundAlpha) },
@@ -153,14 +164,14 @@ fun WidgetConfigScreen(
                     colors = ButtonDefaults.buttonColors(containerColor = Mint, contentColor = Space),
                 ) {
                     Text(
-                        text = if (isNewWidget) "Добавить" else "Сохранить",
+                        text = stringResource(if (isNewWidget) R.string.action_add else R.string.action_save),
                         fontWeight = FontWeight.SemiBold,
                     )
                 }
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                text = "Позже прозрачность можно изменить долгим нажатием на виджет.",
+                text = stringResource(R.string.widget_config_hint),
                 color = Muted.copy(alpha = 0.65f),
                 fontSize = 10.sp,
                 lineHeight = 14.sp,
@@ -202,13 +213,13 @@ private fun WidgetPreview(alpha: Float) {
             Spacer(Modifier.width(10.dp))
             Column {
                 Text(
-                    text = "25,900",
+                    text = stringResource(R.string.widget_distance_placeholder),
                     color = StarWhite,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Light,
                     letterSpacing = (-0.2).sp,
                 )
-                Text("млрд км", color = Mint, fontSize = 8.sp)
+                Text(stringResource(R.string.distance_unit), color = Mint, fontSize = 8.sp)
                 Spacer(Modifier.height(3.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(
@@ -218,7 +229,11 @@ private fun WidgetPreview(alpha: Float) {
                             .background(Mint),
                     )
                     Spacer(Modifier.width(4.dp))
-                    Text("24 ч 1 мин", color = StarWhite, fontSize = 8.sp)
+                    Text(
+                        text = stringResource(R.string.signal_value, 24, 1),
+                        color = StarWhite,
+                        fontSize = 8.sp,
+                    )
                 }
             }
         }

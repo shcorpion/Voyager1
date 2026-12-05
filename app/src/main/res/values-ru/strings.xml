@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Маленький странник</string>
+
+    <!-- Header -->
+    <string name="brand_label">МАЛЕНЬКИЙ СТРАННИК</string>
+    <string name="brand_title">Voyager 1</string>
+
+    <!-- Intro -->
+    <string name="headline_first">Один в космосе.</string>
+    <string name="headline_second">Но не забытый.</string>
+    <string name="intro_subtitle">Наш маленький друг продолжает\nсамый длинный путь в истории.</string>
+
+    <!-- Distance -->
+    <string name="distance_label">РАССТОЯНИЕ ОТ ЗЕМЛИ</string>
+    <string name="distance_unit">млрд км</string>
+    <string name="distance_secondary">≈ %1$.1f а. е.  •  +17 км каждую секунду</string>
+
+    <!-- Stats -->
+    <string name="stat_signal_label">СИГНАЛ В ПУТИ</string>
+    <string name="stat_signal_caption">в одну сторону</string>
+    <string name="stat_speed_label">СКОРОСТЬ</string>
+    <string name="stat_speed_caption">и каждый метр — впервые</string>
+    <string name="speed_value">%1$d км/с</string>
+    <string name="signal_value">%1$d ч %2$d мин</string>
+
+    <!-- Postcard -->
+    <string name="postcard_quote">«Я маленький, но мой путь — огромный»</string>
+    <string name="postcard_line">А на Земле меня всё ещё ждут.</string>
+
+    <!-- Footer -->
+    <string name="footer_note">Приближённый расчёт по данным NASA / JPL</string>
+
+    <!-- About sheet -->
+    <string name="about_title">Самый далёкий друг\nчеловечества</string>
+    <string name="about_intro">Вояджер 1 — небольшой зонд с большим сердцем. Он несёт звёздам музыку, приветствия и звуки Земли на Золотой пластинке.</string>
+    <string name="about_calc_label">КАК МЫ СЧИТАЕМ</string>
+    <string name="about_calc_text">Отталкиваемся от отметки NASA в 25,9 млрд км и прибавляем около 17 км каждую секунду. Это красивая оценка, а не прямая телеметрия: на точное расстояние до Земли влияет и движение нашей планеты.</string>
+    <string name="about_source">Источник: NASA / JPL  ↗</string>
+    <string name="about_continue">Продолжить путешествие</string>
+
+    <string name="mission_1977_title">Начало пути</string>
+    <string name="mission_1977_text">Стартовал с мыса Канаверал 5 сентября.</string>
+    <string name="mission_2012_title">Дальше Солнечной системы</string>
+    <string name="mission_2012_text">Первый созданный человеком объект вышел в межзвёздное пространство.</string>
+    <string name="mission_2026_title">Один световой день</string>
+    <string name="mission_2026_text">18 ноября его сигналу понадобились уже сутки, чтобы добраться до Земли.</string>
+
+    <!-- Space scene -->
+    <string name="scene_region">МЕЖЗВЁЗДНЫЙ КОСМОС</string>
+    <string name="scene_scale_note">иллюстрация • не в масштабе</string>
+    <string name="scene_earth">ЗЕМЛЯ</string>
+    <string name="scene_hint">коснись Вояджера</string>
+    <string name="scene_greeting">Привет, Земля!</string>
+    <string name="scene_cd_idle">Вояджер 1 летит в звёздном небе недалеко от Земли</string>
+    <string name="scene_cd_greeting">Вояджер улыбается и передаёт: Привет, Земля!</string>
+    <string name="scene_action_greeting">Передать привет от Вояджера</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Вояджер 1</string>
+    <string name="widget_description">Расстояние до Земли и время сигнала Вояджера 1</string>
+    <string name="widget_distance_placeholder">25,900</string>
+    <string name="widget_signal_placeholder">24 ч 0 мин</string>
+    <string name="widget_accessibility">Вояджер 1. Расстояние до Земли: %1$s миллиарда километров. Время сигнала: %2$s. Открыть приложение.</string>
+
+    <!-- Widget configuration -->
+    <string name="widget_size_label">ВИДЖЕТ 2×1</string>
+    <string name="widget_config_add_title">Добавление виджета</string>
+    <string name="widget_config_settings_title">Настройки виджета</string>
+    <string name="widget_transparency_label">Прозрачность фона</string>
+    <string name="widget_transparency_more">Прозрачнее</string>
+    <string name="widget_transparency_less">Плотнее</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_save">Сохранить</string>
+    <string name="widget_config_hint">Позже прозрачность можно изменить долгим нажатием на виджет.</string>
+</resources>

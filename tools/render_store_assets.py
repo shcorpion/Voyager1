@@ -295,7 +295,30 @@ def draw_tracked(draw, xy, text, typeface, fill, tracking=0.0):
     return x
 
 
-def build_feature_graphic(width=1024, height=500, supersample=2):
+FEATURE_TEXTS = {
+    "en": {
+        "label": "LITTLE WANDERER",
+        "title": "Voyager 1",
+        "line1": "Alone in space.",
+        "line2": "But not forgotten.",
+        "body1": "Distance, speed and signal time",
+        "body2": "of the farthest human-made object",
+        "note": "25,927 billion km from Earth  ·  24 h signal",
+    },
+    "ru": {
+        "label": "МАЛЕНЬКИЙ СТРАННИК",
+        "title": "Voyager 1",
+        "line1": "Один в космосе.",
+        "line2": "Но не забытый.",
+        "body1": "Расстояние, скорость и время сигнала",
+        "body2": "самого далёкого рукотворного объекта",
+        "note": "25,927 млрд км от Земли  ·  сигнал 24 ч",
+    },
+}
+
+
+def build_feature_graphic(language="en", width=1024, height=500, supersample=2):
+    texts = FEATURE_TEXTS[language]
     canvas_w, canvas_h = width * supersample, height * supersample
     background = radial_background(
         canvas_w,
@@ -331,13 +354,13 @@ def build_feature_graphic(width=1024, height=500, supersample=2):
     small_font = font("segoeui.ttf", 20)
 
     left = 70
-    draw_tracked(draw, (left, 96), "МАЛЕНЬКИЙ СТРАННИК", label_font, (146, 156, 175), tracking=3.4)
-    draw.text((left - 3, 128), "Voyager 1", font=title_font, fill=(247, 243, 232))
-    draw.text((left, 214), "Один в космосе.", font=accent_font, fill=(247, 243, 232))
-    draw.text((left, 248), "Но не забытый.", font=accent_font, fill=(165, 229, 206))
-    draw.text((left, 306), "Расстояние, скорость и время сигнала", font=body_font, fill=(146, 156, 175))
-    draw.text((left, 342), "самого далёкого рукотворного объекта", font=body_font, fill=(146, 156, 175))
-    draw.text((left, 394), "25,927 млрд км от Земли  ·  сигнал 24 ч", font=small_font, fill=(243, 199, 119))
+    draw_tracked(draw, (left, 96), texts["label"], label_font, (146, 156, 175), tracking=3.4)
+    draw.text((left - 3, 128), texts["title"], font=title_font, fill=(247, 243, 232))
+    draw.text((left, 214), texts["line1"], font=accent_font, fill=(247, 243, 232))
+    draw.text((left, 248), texts["line2"], font=accent_font, fill=(165, 229, 206))
+    draw.text((left, 306), texts["body1"], font=body_font, fill=(146, 156, 175))
+    draw.text((left, 342), texts["body2"], font=body_font, fill=(146, 156, 175))
+    draw.text((left, 394), texts["note"], font=small_font, fill=(243, 199, 119))
 
     return base
 
@@ -346,10 +369,13 @@ def main():
     STORE.mkdir(parents=True, exist_ok=True)
     icon = build_icon()
     icon.save(STORE / "icon-512.png")
-    feature = build_feature_graphic()
-    feature.convert("RGB").save(STORE / "feature-graphic-1024x500.png")
+    feature_en = build_feature_graphic("en")
+    feature_en.convert("RGB").save(STORE / "feature-graphic-1024x500.png")
+    feature_ru = build_feature_graphic("ru")
+    feature_ru.convert("RGB").save(STORE / "feature-graphic-1024x500-ru.png")
     print("store/icon-512.png", icon.size)
-    print("store/feature-graphic-1024x500.png", feature.size)
+    print("store/feature-graphic-1024x500.png", feature_en.size)
+    print("store/feature-graphic-1024x500-ru.png", feature_ru.size)
 
 
 if __name__ == "__main__":

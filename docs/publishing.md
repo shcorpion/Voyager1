@@ -2,12 +2,16 @@
 
 ## Что уже готово в репозитории
 
+- Локализация: **English — язык по умолчанию** (`values/`), русский — `values-ru/`; в манифесте
+  объявлен `locales_config`, поэтому на Android 13+ язык приложения можно выбрать в системных
+  настройках. Лейбл: `Little Wanderer` / `Маленький странник`.
+- `versionCode 3`, `versionName 1.2`, `minSdk 26`, `targetSdk 36`.
 - Release-подпись: `keystore.properties` (вне git) + `keystore/voyager-upload.p12` (upload-ключ).
 - `bundleRelease` собирает подписанный AAB с включёнными R8 и shrinkResources.
-- Иконка 512×512, feature graphic 1024×500, четыре скриншота 1080×1920 — в `store/`.
-- Тексты листинга и Data safety — `store/listing-ru.md`.
+- Иконка 512×512, feature graphic 1024×500 на двух языках, четыре скриншота 1080×1920 — в `store/`.
+- Тексты листинга: `store/listing.md`, `listing-en.md` (default), `listing-ru.md`.
 - Политика конфиденциальности — `docs/privacy-policy.html` (GitHub Pages).
-- `versionCode 2`, `versionName 1.1`, `minSdk 26`, `targetSdk 36`.
+- Скрипт загрузки в Play: `tools/play/publish.mjs`.
 
 ## 1. Ключ подписи
 
@@ -60,24 +64,24 @@ Release-APK (для локальной проверки, в Play не нужен
 
 ## 4. Создание приложения
 
-1. «Создать приложение» → название `Маленький странник`, язык по умолчанию `ru-RU`,
-   тип «Приложение», бесплатное.
+1. «Создать приложение» → название `Little Wanderer: Voyager 1`, **язык по умолчанию `en-US`**,
+   тип «Приложение», бесплатное. После создания язык по умолчанию не меняется.
 2. `applicationId` = `com.voyager.littlewanderer` — после первой загрузки изменить нельзя.
 3. Play App Signing: для новых приложений включается автоматически. Наш `voyager-upload.p12` —
    upload-ключ, Google переподписывает APK своим ключом.
 
 ## 5. Store listing
 
-Из `store/`:
+Язык по умолчанию — English. Русский добавляется в разделе «Переводы» (Manage translations → ru-RU).
 
-- App icon → `icon-512.png`
-- Feature graphic → `feature-graphic-1024x500.png`
-- Phone screenshots → `screenshots/01-hero.png`, `02-stats.png`, `03-widget.png`,
-  `04-widget-settings.png` (от 2 до 8 штук)
-- Название, краткое и полное описание → `listing-ru.md`
-- Категория: «Образование» (альтернатива — «Персонализация»)
-- Email: `shcorpions@gmail.com`
-- Политика конфиденциальности: `https://shcorpion.github.io/Voyager1/privacy-policy.html`
+- Название, краткое и полное описание — `store/listing-en.md` (default) и `store/listing-ru.md`.
+- App icon → `store/icon-512.png` (общая для языков).
+- Feature graphic → `store/feature-graphic-1024x500.png` (en), `store/feature-graphic-1024x500-ru.png` (ru).
+- Phone screenshots → `store/screenshots/01-hero.png`, `02-stats.png`, `03-widget.png`,
+  `04-widget-settings.png` (1080×1920, интерфейс на английском; для ru доступен fallback).
+- Категория: «Образование» (альтернатива — «Персонализация»), теги: «Космос», «Виджеты».
+- Email: `shcorpions@gmail.com` (общий для аккаунта).
+- Политика конфиденциальности: `https://shcorpion.github.io/Voyager1/privacy-policy.html`.
 
 ## 6. App content (перед отправкой на проверку)
 
@@ -88,7 +92,6 @@ Release-APK (для локальной проверки, в Play не нужен
 - **Target audience** — 13+ (не выбирать «дети», иначе включается Families Policy).
 - **Data safety** — «Данные не собираются и не передаются»; в приложении нет разрешений и сети.
 - **News app / Government / Financial / Health** — нет.
-- **Data deletion** — не требуется: аккаунтов и данных нет.
 
 ## 7. Тестирование и релиз
 
@@ -116,10 +119,6 @@ Play Developer API умеет загружать AAB и управлять тр�
 3. Приложение уже создано вручную и у него прошли все декларации — API не создаёт приложение,
    не заполняет листинг и не проходит ревью.
 
-Когда будет service account, пайплайн загрузки можно автоматизировать (например,
-`gradle-play-publisher`, `fastlane supply` или прямые вызовы API). Сам аккаунт, верификация,
-первая публикация и ревью остаются за вами.
-
 ### Готовый скрипт в репозитории
 
 `tools/play/publish.mjs` — загрузка AAB без сторонних зависимостей:
@@ -128,10 +127,12 @@ Play Developer API умеет загружать AAB и управлять тр�
 node tools/play/publish.mjs --list                       # показать треки
 node tools/play/publish.mjs \
   --aab app/build/outputs/bundle/release/app-release.aab \
-  --track internal --notes store/release-notes-ru.txt     # внутреннее тестирование
+  --track internal --notes store/release-notes-en.txt    # внутреннее тестирование
 node tools/play/publish.mjs --aab ... \
   --track production --status inProgress --fraction 0.1   # поэтапный production
 ```
+
+Для русского релиза: `--notes store/release-notes-ru.txt --language ru-RU`.
 
 Ключ кладётся в `keystore/play-service-account.json` (в `.gitignore`) или задаётся через
 `PLAY_SERVICE_ACCOUNT`. Подробная настройка доступа — [tools/play/README.md](../tools/play/README.md).
@@ -140,7 +141,8 @@ node tools/play/publish.mjs --aab ... \
 
 - [ ] `versionCode` больше предыдущего.
 - [ ] `./gradlew :app:bundleRelease` проходит, AAB подписан.
-- [ ] Release-сборка установлена и проверена на устройстве (приложение и виджет).
+- [ ] Release-сборка установлена и проверена на устройстве: английский интерфейс, русский
+      (выбор языка приложения), приложение и виджет.
 - [ ] Скриншоты 1080×1920, не больше 2:1.
 - [ ] Политика конфиденциальности открывается по публичному URL.
 - [ ] Заполнены App content и Data safety.

@@ -1,10 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Маленький странник</string>
-    <string name="widget_label">Вояджер 1</string>
-    <string name="widget_description">Расстояние до Земли и время сигнала Вояджера 1</string>
-    <string name="widget_distance_placeholder" translatable="false">25,900</string>
-    <string name="widget_distance_unit">млрд км</string>
-    <string name="widget_signal_placeholder" translatable="false">24 ч 0 мин</string>
-    <string name="widget_accessibility">Вояджер 1. Расстояние до Земли %1$s миллиарда километров. Время сигнала %2$s. Открыть приложение.</string>
+    <string name="app_name">Little Wanderer</string>
+
+    <!-- Header -->
+    <string name="brand_label">LITTLE WANDERER</string>
+    <string name="brand_title">Voyager 1</string>
+
+    <!-- Intro -->
+    <string name="headline_first">Alone in space.</string>
+    <string name="headline_second">But not forgotten.</string>
+    <string name="intro_subtitle">Our little friend keeps going\non the longest journey in history.</string>
+
+    <!-- Distance -->
+    <string name="distance_label">DISTANCE FROM EARTH</string>
+    <string name="distance_unit">billion km</string>
+    <string name="distance_value" translatable="false">%1$.3f</string>
+    <string name="distance_secondary">≈ %1$.1f AU  •  +17 km/s every second</string>
+
+    <!-- Stats -->
+    <string name="stat_signal_label">SIGNAL IN TRANSIT</string>
+    <string name="stat_signal_caption">one way</string>
+    <string name="stat_speed_label">SPEED</string>
+    <string name="stat_speed_caption">every meter is a first</string>
+    <string name="speed_value">%1$d km/s</string>
+    <string name="signal_value">%1$d h %2$d min</string>
+
+    <!-- Postcard -->
+    <string name="postcard_quote">“I am small, but my journey is huge”</string>
+    <string name="postcard_line">And on Earth, they are still waiting for me.</string>
+
+    <!-- Footer -->
+    <string name="footer_note">Approximate calculation based on NASA / JPL data</string>
+
+    <!-- About sheet -->
+    <string name="about_title">Humanity’s\nfarthest friend</string>
+    <string name="about_intro">Voyager 1 is a small probe with a big heart. It carries music, greetings and the sounds of Earth to the stars on its Golden Record.</string>
+    <string name="about_calc_label">HOW WE CALCULATE</string>
+    <string name="about_calc_text">We start from NASA’s 25.9 billion km mark and add about 17 km every second. This is a beautiful estimate rather than direct telemetry: the exact distance to Earth is also affected by our planet’s motion.</string>
+    <string name="about_source">Source: NASA / JPL  ↗</string>
+    <string name="about_continue">Continue the journey</string>
+
+    <string name="mission_1977_title">The journey begins</string>
+    <string name="mission_1977_text">Launched from Cape Canaveral on September 5.</string>
+    <string name="mission_2012_title">Beyond the Solar System</string>
+    <string name="mission_2012_text">The first human-made object entered interstellar space.</string>
+    <string name="mission_2026_title">One light-day away</string>
+    <string name="mission_2026_text">On November 18 its signal needed a full day to reach Earth.</string>
+
+    <!-- Space scene -->
+    <string name="scene_region">INTERSTELLAR SPACE</string>
+    <string name="scene_scale_note">illustration • not to scale</string>
+    <string name="scene_earth">EARTH</string>
+    <string name="scene_probe" translatable="false">VOYAGER 1</string>
+    <string name="scene_hint">tap Voyager</string>
+    <string name="scene_greeting">Hello, Earth!</string>
+    <string name="scene_cd_idle">Voyager 1 is flying through the stars near Earth</string>
+    <string name="scene_cd_greeting">Voyager smiles and transmits: Hello, Earth!</string>
+    <string name="scene_action_greeting">Send a greeting from Voyager</string>
+
+    <!-- Widget -->
+    <string name="widget_label">Voyager 1</string>
+    <string name="widget_description">Distance to Earth and Voyager 1 signal time</string>
+    <string name="widget_distance_placeholder">25.900</string>
+    <string name="widget_signal_placeholder">24 h 0 min</string>
+    <string name="widget_accessibility">Voyager 1. Distance to Earth: %1$s billion kilometers. Signal travel time: %2$s. Open the app.</string>
+
+    <!-- Widget configuration -->
+    <string name="widget_size_label">WIDGET 2×1</string>
+    <string name="widget_config_add_title">Add widget</string>
+    <string name="widget_config_settings_title">Widget settings</string>
+    <string name="widget_transparency_label">Background transparency</string>
+    <string name="widget_transparency_more">More transparent</string>
+    <string name="widget_transparency_less">More opaque</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="widget_config_hint">You can change transparency later by long-pressing the widget.</string>
 </resources>

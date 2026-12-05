@@ -57,7 +57,7 @@
                 android:shadowDx="0"
                 android:shadowDy="2"
                 android:shadowRadius="6"
-                android:text="@string/widget_distance_unit"
+                android:text="@string/distance_unit"
                 android:textColor="@color/widget_mint"
                 android:textSize="9sp" />
 

@@ -11,7 +11,6 @@ import com.voyager.littlewanderer.MainActivity
 import com.voyager.littlewanderer.R
 import com.voyager.littlewanderer.telemetry.VoyagerTelemetry
 import java.time.Instant
-import java.util.Locale
 import kotlin.math.roundToInt
 
 class VoyagerWidgetProvider : AppWidgetProvider() {
@@ -54,12 +53,11 @@ private fun renderWidget(
     appWidgetId: Int,
 ) {
     val snapshot = VoyagerTelemetry.at(Instant.now())
-    val distance = String.format(
-        Locale.forLanguageTag("ru-RU"),
-        "%.3f",
+    val distance = context.getString(
+        R.string.distance_value,
         snapshot.distanceKm / 1_000_000_000.0,
     )
-    val signal = formatSignalDelay(snapshot.oneWaySignalSeconds)
+    val signal = formatSignalDelay(context, snapshot.oneWaySignalSeconds)
     val pendingIntent = PendingIntent.getActivity(
         context,
         0,
@@ -85,7 +83,7 @@ private fun renderWidget(
     appWidgetManager.updateAppWidget(appWidgetId, views)
 }
 
-private fun formatSignalDelay(seconds: Double): String {
+private fun formatSignalDelay(context: Context, seconds: Double): String {
     val totalMinutes = (seconds / 60.0).roundToInt()
-    return "${totalMinutes / 60} ч ${totalMinutes % 60} мин"
+    return context.getString(R.string.signal_value, totalMinutes / 60, totalMinutes % 60)
 }

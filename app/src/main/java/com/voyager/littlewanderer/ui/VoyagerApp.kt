@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.voyager.littlewanderer.R
 import com.voyager.littlewanderer.telemetry.VoyagerSnapshot
 import com.voyager.littlewanderer.telemetry.VoyagerTelemetry
 import com.voyager.littlewanderer.ui.theme.Gold
@@ -66,10 +68,8 @@ import com.voyager.littlewanderer.ui.theme.StarWhite
 import com.voyager.littlewanderer.ui.theme.VoyagerTheme
 import kotlinx.coroutines.delay
 import java.time.Instant
-import java.util.Locale
 import kotlin.math.roundToInt
 
-private val RussianLocale = Locale.forLanguageTag("ru-RU")
 private const val NasaSourceUrl = "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/"
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -104,10 +104,13 @@ fun VoyagerApp() {
             Spacer(Modifier.height(14.dp))
             Header(onAboutClick = { showAbout = true })
             Spacer(Modifier.height(28.dp))
+            val headlineFirst = stringResource(R.string.headline_first)
+            val headlineSecond = stringResource(R.string.headline_second)
             Text(
                 text = buildAnnotatedString {
-                    append("Один в космосе.\n")
-                    withStyle(SpanStyle(color = Mint)) { append("Но не забытый.") }
+                    append(headlineFirst)
+                    append("\n")
+                    withStyle(SpanStyle(color = Mint)) { append(headlineSecond) }
                 },
                 color = StarWhite,
                 fontFamily = FontFamily.SansSerif,
@@ -118,7 +121,7 @@ fun VoyagerApp() {
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Наш маленький друг продолжает\nсамый длинный путь в истории.",
+                text = stringResource(R.string.intro_subtitle),
                 color = Muted,
                 fontSize = 14.sp,
                 lineHeight = 21.sp,
@@ -138,16 +141,16 @@ fun VoyagerApp() {
             ) {
                 StatCard(
                     modifier = Modifier.weight(1f),
-                    label = "СИГНАЛ В ПУТИ",
+                    label = stringResource(R.string.stat_signal_label),
                     value = formatSignalDelay(snapshot.oneWaySignalSeconds),
-                    caption = "в одну сторону",
+                    caption = stringResource(R.string.stat_signal_caption),
                     icon = StatIcon.SIGNAL,
                 )
                 StatCard(
                     modifier = Modifier.weight(1f),
-                    label = "СКОРОСТЬ",
-                    value = "${snapshot.speedKmPerSecond.roundToInt()} км/с",
-                    caption = "и каждый метр — впервые",
+                    label = stringResource(R.string.stat_speed_label),
+                    value = stringResource(R.string.speed_value, snapshot.speedKmPerSecond.roundToInt()),
+                    caption = stringResource(R.string.stat_speed_caption),
                     icon = StatIcon.SPEED,
                 )
             }
@@ -155,7 +158,7 @@ fun VoyagerApp() {
             Postcard()
             Spacer(Modifier.height(20.dp))
             Text(
-                text = "Приближённый расчёт по данным NASA / JPL",
+                text = stringResource(R.string.footer_note),
                 modifier = Modifier.fillMaxWidth(),
                 color = Muted.copy(alpha = 0.65f),
                 fontSize = 10.sp,
@@ -188,7 +191,7 @@ fun VoyagerApp() {
                     .padding(horizontal = 24.dp),
             ) {
                 Text(
-                    text = "Самый далёкий друг\nчеловечества",
+                    text = stringResource(R.string.about_title),
                     fontSize = 27.sp,
                     lineHeight = 33.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -196,20 +199,32 @@ fun VoyagerApp() {
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = "Вояджер 1 — небольшой зонд с большим сердцем. Он несёт звёздам музыку, приветствия и звуки Земли на Золотой пластинке.",
+                    text = stringResource(R.string.about_intro),
                     color = Muted,
                     fontSize = 14.sp,
                     lineHeight = 22.sp,
                 )
                 Spacer(Modifier.height(24.dp))
-                MissionMoment("1977", "Начало пути", "Стартовал с мыса Канаверал 5 сентября.")
-                MissionMoment("2012", "Дальше Солнечной системы", "Первый созданный человеком объект вышел в межзвёздное пространство.")
-                MissionMoment("2026", "Один световой день", "18 ноября его сигналу понадобились уже сутки, чтобы добраться до Земли.")
+                MissionMoment(
+                    year = "1977",
+                    title = stringResource(R.string.mission_1977_title),
+                    description = stringResource(R.string.mission_1977_text),
+                )
+                MissionMoment(
+                    year = "2012",
+                    title = stringResource(R.string.mission_2012_title),
+                    description = stringResource(R.string.mission_2012_text),
+                )
+                MissionMoment(
+                    year = "2026",
+                    title = stringResource(R.string.mission_2026_title),
+                    description = stringResource(R.string.mission_2026_text),
+                )
                 Spacer(Modifier.height(8.dp))
                 HorizontalDivider(color = Color(0xFF293249))
                 Spacer(Modifier.height(18.dp))
                 Text(
-                    text = "КАК МЫ СЧИТАЕМ",
+                    text = stringResource(R.string.about_calc_label),
                     color = Lilac,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
@@ -217,14 +232,14 @@ fun VoyagerApp() {
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Отталкиваемся от отметки NASA в 25,9 млрд км и прибавляем около 17 км каждую секунду. Это красивая оценка, а не прямая телеметрия: на точное расстояние до Земли влияет и движение нашей планеты.",
+                    text = stringResource(R.string.about_calc_text),
                     color = Muted,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                 )
                 Spacer(Modifier.height(12.dp))
                 Text(
-                    text = "Источник: NASA / JPL  ↗",
+                    text = stringResource(R.string.about_source),
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
                         .clickable { uriHandler.openUri(NasaSourceUrl) }
@@ -242,7 +257,7 @@ fun VoyagerApp() {
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Mint, contentColor = Space),
                 ) {
-                    Text("Продолжить путешествие", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.about_continue), fontWeight = FontWeight.SemiBold)
                 }
                 Spacer(Modifier.height(20.dp))
             }
@@ -260,7 +275,7 @@ private fun Header(onAboutClick: () -> Unit) {
         Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = "МАЛЕНЬКИЙ СТРАННИК",
+                text = stringResource(R.string.brand_label),
                 color = Muted,
                 fontSize = 9.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -268,7 +283,7 @@ private fun Header(onAboutClick: () -> Unit) {
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = "Voyager 1",
+                text = stringResource(R.string.brand_title),
                 color = StarWhite,
                 fontSize = 19.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -333,7 +348,8 @@ private fun DistanceSection(snapshot: VoyagerSnapshot) {
                     .background(Gold),
             )
             Text(
-                text = "  РАССТОЯНИЕ ОТ ЗЕМЛИ",
+                text = stringResource(R.string.distance_label),
+                modifier = Modifier.padding(start = 6.dp),
                 color = Muted,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
@@ -343,7 +359,7 @@ private fun DistanceSection(snapshot: VoyagerSnapshot) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.Bottom) {
             Text(
-                text = String.format(RussianLocale, "%.3f", snapshot.distanceKm / 1_000_000_000.0),
+                text = stringResource(R.string.distance_value, snapshot.distanceKm / 1_000_000_000.0),
                 color = StarWhite,
                 fontSize = 52.sp,
                 lineHeight = 56.sp,
@@ -352,7 +368,7 @@ private fun DistanceSection(snapshot: VoyagerSnapshot) {
             )
             Spacer(Modifier.width(10.dp))
             Text(
-                text = "млрд км",
+                text = stringResource(R.string.distance_unit),
                 modifier = Modifier.padding(bottom = 7.dp),
                 color = Mint,
                 fontSize = 18.sp,
@@ -361,7 +377,7 @@ private fun DistanceSection(snapshot: VoyagerSnapshot) {
         }
         Spacer(Modifier.height(5.dp))
         Text(
-            text = "≈ ${String.format(RussianLocale, "%.1f", snapshot.distanceAu)} а. е.  •  +17 км каждую секунду",
+            text = stringResource(R.string.distance_secondary, snapshot.distanceAu),
             color = Muted,
             fontSize = 12.sp,
         )
@@ -494,7 +510,7 @@ private fun Postcard() {
         Spacer(Modifier.width(14.dp))
         Column {
             Text(
-                text = "«Я маленький, но мой путь — огромный»",
+                text = stringResource(R.string.postcard_quote),
                 color = StarWhite,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
@@ -502,7 +518,7 @@ private fun Postcard() {
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "А на Земле меня всё ещё ждут.",
+                text = stringResource(R.string.postcard_line),
                 color = Mint.copy(alpha = 0.8f),
                 fontSize = 12.sp,
             )
@@ -528,9 +544,10 @@ private fun MissionMoment(year: String, title: String, description: String) {
     }
 }
 
+@Composable
 private fun formatSignalDelay(seconds: Double): String {
     val totalMinutes = (seconds / 60.0).roundToInt()
-    return "${totalMinutes / 60} ч ${totalMinutes % 60} мин"
+    return stringResource(R.string.signal_value, totalMinutes / 60, totalMinutes % 60)
 }
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 900)
