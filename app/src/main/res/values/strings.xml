@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Маленький странник</string>
+    <string name="widget_label">Вояджер 1</string>
+    <string name="widget_description">Расстояние до Земли и время сигнала Вояджера 1</string>
+    <string name="widget_distance_placeholder" translatable="false">25,900</string>
+    <string name="widget_distance_unit">млрд км</string>
+    <string name="widget_signal_placeholder" translatable="false">24 ч 0 мин</string>
+    <string name="widget_accessibility">Вояджер 1. Расстояние до Земли %1$s миллиарда километров. Время сигнала %2$s. Открыть приложение.</string>
 </resources>
