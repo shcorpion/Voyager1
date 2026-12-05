@@ -1,11 +1,11 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
- * РџСѓР±Р»РёРєР°С†РёСЏ AAB РІ Google Play С‡РµСЂРµР· Play Developer API.
+ * Публикация AAB в Google Play через Play Developer API.
  *
- * Р—Р°РІРёСЃРёРјРѕСЃС‚РµР№ РЅРµС‚: JWT РїРѕРґРїРёСЃС‹РІР°РµС‚СЃСЏ РІСЃС‚СЂРѕРµРЅРЅС‹Рј crypto, Р·Р°РїСЂРѕСЃС‹ РёРґСѓС‚ С‡РµСЂРµР· fetch.
- * РўСЂРµР±СѓРµС‚СЃСЏ JSON-РєР»СЋС‡ service account СЃ РїСЂР°РІР°РјРё РЅР° РїСЂРёР»РѕР¶РµРЅРёРµ РІ Play Console.
+ * Зависимостей нет: JWT подписывается встроенным crypto, запросы идут через fetch.
+ * Требуется JSON-ключ service account с правами на приложение в Play Console.
  *
- * РџСЂРёРјРµСЂС‹:
+ * Примеры:
  *   node tools/play/publish.mjs --list
  *   node tools/play/publish.mjs --aab app/build/outputs/bundle/release/app-release.aab \
  *       --track internal --notes store/release-notes-en.txt
@@ -23,23 +23,23 @@ const SCOPE = "https://www.googleapis.com/auth/androidpublisher";
 const TRACKS = new Set(["internal", "alpha", "beta", "production"]);
 const STATUSES = new Set(["draft", "inProgress", "halted", "completed"]);
 
-const USAGE = `РџСѓР±Р»РёРєР°С†РёСЏ AAB РІ Google Play
+const USAGE = `Публикация AAB в Google Play
 
   node tools/play/publish.mjs --list
-  node tools/play/publish.mjs --aab <path> --track <track> [РѕРїС†РёРё]
+  node tools/play/publish.mjs --aab <path> --track <track> [опции]
 
-РћРїС†РёРё:
-  --aab <path>            РїСѓС‚СЊ Рє .aab (РѕР±СЏР·Р°С‚РµР»РµРЅ, РµСЃР»Рё РЅРµ --list)
-  --track <name>          internal | alpha | beta | production (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ internal)
-  --status <status>       completed | draft | inProgress | halted (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ completed)
-  --fraction <0..1>       РґРѕР»СЏ СЂР°СЃРєР°С‚РєРё РґР»СЏ status=inProgress
-  --notes <file>          С„Р°Р№Р» СЃ release notes (РґРѕ 500 СЃРёРјРІРѕР»РѕРІ)
-  --language <tag>        СЏР·С‹Рє release notes (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ ru-RU)
-  --name <text>           РёРјСЏ СЂРµР»РёР·Р° (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ "release <versionCode>")
-  --package <id>          applicationId (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ com.voyager.littlewanderer)
-  --credentials <path>    JSON service account (РёР»Рё PLAY_SERVICE_ACCOUNT, РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
+Опции:
+  --aab <path>            путь к .aab (обязателен, если не --list)
+  --track <name>          internal | alpha | beta | production (по умолчанию internal)
+  --status <status>       completed | draft | inProgress | halted (по умолчанию completed)
+  --fraction <0..1>       доля раскатки для status=inProgress
+  --notes <file>          файл с release notes (до 500 символов)
+  --language <tag>        язык release notes (по умолчанию ru-RU)
+  --name <text>           имя релиза (по умолчанию "release <versionCode>")
+  --package <id>          applicationId (по умолчанию com.voyager.littlewanderer)
+  --credentials <path>    JSON service account (или PLAY_SERVICE_ACCOUNT, по умолчанию
                           keystore/play-service-account.json)
-  --list                  С‚РѕР»СЊРєРѕ РїРѕРєР°Р·Р°С‚СЊ С‚СЂРµРєРё РїСЂРёР»РѕР¶РµРЅРёСЏ
+  --list                  только показать треки приложения
 `;
 
 function parseArgs(argv) {
@@ -74,11 +74,11 @@ function parseArgs(argv) {
     }
     const key = aliases[arg];
     if (!key) {
-      fail(`РќРµРёР·РІРµСЃС‚РЅС‹Р№ Р°СЂРіСѓРјРµРЅС‚: ${arg}\n\n${USAGE}`);
+      fail(`Неизвестный аргумент: ${arg}\n\n${USAGE}`);
     }
     const value = argv[i + 1];
     if (value === undefined || value.startsWith("--")) {
-      fail(`Р”Р»СЏ ${arg} РЅСѓР¶РЅРѕ Р·РЅР°С‡РµРЅРёРµ\n\n${USAGE}`);
+      fail(`Для ${arg} нужно значение\n\n${USAGE}`);
     }
     options[key] = value;
     i += 1;
@@ -87,7 +87,7 @@ function parseArgs(argv) {
 }
 
 function fail(message) {
-  console.error(`вњ— ${message}`);
+  console.error(`✗ ${message}`);
   process.exit(1);
 }
 
@@ -121,7 +121,7 @@ async function fetchAccessToken(credentials) {
   });
   const text = await response.text();
   if (!response.ok) {
-    throw new Error(`РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕР»СѓС‡РёС‚СЊ access token (${response.status}): ${text}`);
+    throw new Error(`Не удалось получить access token (${response.status}): ${text}`);
   }
   return JSON.parse(text).access_token;
 }
@@ -142,7 +142,7 @@ async function callApi(token, method, url, { body, contentType } = {}) {
     }
   }
   if (!response.ok) {
-    const error = new Error(`${method} ${url} в†’ ${response.status}\n${text}`);
+    const error = new Error(`${method} ${url} → ${response.status}\n${text}`);
     error.status = response.status;
     throw error;
   }
@@ -152,37 +152,37 @@ async function callApi(token, method, url, { body, contentType } = {}) {
 function loadCredentials(path) {
   if (!existsSync(path)) {
     fail(
-      `РќРµ РЅР°Р№РґРµРЅ РєР»СЋС‡ service account: ${path}\n` +
-        "РџРѕР»РѕР¶РёС‚Рµ JSON-РєР»СЋС‡ РІ keystore/play-service-account.json (РїР°РїРєР° РІ .gitignore) " +
-        "РёР»Рё СѓРєР°Р¶РёС‚Рµ РїСѓС‚СЊ С‡РµСЂРµР· --credentials / PLAY_SERVICE_ACCOUNT.",
+      `Не найден ключ service account: ${path}\n` +
+        "Положите JSON-ключ в keystore/play-service-account.json (папка в .gitignore) " +
+        "или укажите путь через --credentials / PLAY_SERVICE_ACCOUNT.",
     );
   }
   const credentials = JSON.parse(readFileSync(path, "utf8"));
   if (!credentials.client_email || !credentials.private_key) {
-    fail(`Р’ ${path} РЅРµС‚ client_email/private_key вЂ” СЌС‚Рѕ С‚РѕС‡РЅРѕ JSON service account?`);
+    fail(`В ${path} нет client_email/private_key — это точно JSON service account?`);
   }
   return credentials;
 }
 
 function validate(options) {
   if (!TRACKS.has(options.track)) {
-    fail(`РќРµРёР·РІРµСЃС‚РЅС‹Р№ С‚СЂРµРє "${options.track}". Р”РѕРїСѓСЃС‚РёРјРѕ: ${[...TRACKS].join(", ")}`);
+    fail(`Неизвестный трек "${options.track}". Допустимо: ${[...TRACKS].join(", ")}`);
   }
   if (!STATUSES.has(options.status)) {
-    fail(`РќРµРёР·РІРµСЃС‚РЅС‹Р№ СЃС‚Р°С‚СѓСЃ "${options.status}". Р”РѕРїСѓСЃС‚РёРјРѕ: ${[...STATUSES].join(", ")}`);
+    fail(`Неизвестный статус "${options.status}". Допустимо: ${[...STATUSES].join(", ")}`);
   }
   if (options.status === "inProgress") {
     const fraction = Number(options.fraction ?? 0.1);
     if (!(fraction > 0 && fraction <= 1)) {
-      fail("Р”Р»СЏ status=inProgress РЅСѓР¶РµРЅ --fraction РѕС‚ 0 РґРѕ 1 (РЅР°РїСЂРёРјРµСЂ, 0.1)");
+      fail("Для status=inProgress нужен --fraction от 0 до 1 (например, 0.1)");
     }
     options.fraction = fraction;
   }
   if (!options.list && !options.aab) {
-    fail("РќРµ СѓРєР°Р·Р°РЅ --aab (РёР»Рё РёСЃРїРѕР»СЊР·СѓР№С‚Рµ --list, С‡С‚РѕР±С‹ РїСЂРѕСЃС‚Рѕ РїРѕСЃРјРѕС‚СЂРµС‚СЊ С‚СЂРµРєРё)");
+    fail("Не указан --aab (или используйте --list, чтобы просто посмотреть треки)");
   }
   if (!options.list && !existsSync(options.aab)) {
-    fail(`Р¤Р°Р№Р» AAB РЅРµ РЅР°Р№РґРµРЅ: ${options.aab}`);
+    fail(`Файл AAB не найден: ${options.aab}`);
   }
 }
 
@@ -194,12 +194,12 @@ async function main() {
     options.credentials ?? process.env.PLAY_SERVICE_ACCOUNT ?? "keystore/play-service-account.json",
   );
   const credentials = loadCredentials(credentialsPath);
-  console.log(`в†’ service account: ${credentials.client_email}`);
+  console.log(`→ service account: ${credentials.client_email}`);
 
   const token = await fetchAccessToken(credentials);
   const packageName = encodeURIComponent(options.package);
   const edit = await callApi(token, "POST", `${API_ROOT}/${packageName}/edits`, { body: "{}" });
-  console.log(`в†’ edit ${edit.id}`);
+  console.log(`→ edit ${edit.id}`);
 
   try {
     if (options.list) {
@@ -208,13 +208,13 @@ async function main() {
         const releases = (track.releases ?? [])
           .map((release) => `${release.status}:${(release.versionCodes ?? []).join(",")}`)
           .join(" | ");
-        console.log(`  ${track.track}${releases ? ` вЂ” ${releases}` : ""}`);
+        console.log(`  ${track.track}${releases ? ` — ${releases}` : ""}`);
       }
       await callApi(token, "DELETE", `${API_ROOT}/${packageName}/edits/${edit.id}`);
       return;
     }
 
-    console.log(`в†’ Р·Р°РіСЂСѓР¶Р°СЋ ${options.aab}`);
+    console.log(`→ загружаю ${options.aab}`);
     const bundle = await callApi(
       token,
       "POST",
@@ -222,7 +222,7 @@ async function main() {
       { body: readFileSync(options.aab), contentType: "application/octet-stream" },
     );
     const versionCode = String(bundle.versionCode);
-    console.log(`в†’ РІРµСЂСЃРёСЏ ${versionCode} РїСЂРёРЅСЏС‚Р°`);
+    console.log(`→ версия ${versionCode} принята`);
 
     const release = {
       name: options.name ?? `release ${versionCode}`,
@@ -234,11 +234,11 @@ async function main() {
     }
     if (options.notes) {
       if (!existsSync(options.notes)) {
-        fail(`Р¤Р°Р№Р» release notes РЅРµ РЅР°Р№РґРµРЅ: ${options.notes}`);
+        fail(`Файл release notes не найден: ${options.notes}`);
       }
       const notes = readFileSync(options.notes, "utf8").trim();
       if (!notes) {
-        fail(`Р¤Р°Р№Р» release notes РїСѓСЃС‚РѕР№: ${options.notes}`);
+        fail(`Файл release notes пустой: ${options.notes}`);
       }
       release.releaseNotes = [{ language: options.language, text: notes.slice(0, 500) }];
     }
@@ -249,21 +249,21 @@ async function main() {
       `${API_ROOT}/${packageName}/edits/${edit.id}/tracks/${options.track}`,
       { body: JSON.stringify({ track: options.track, releases: [release] }) },
     );
-    console.log(`в†’ С‚СЂРµРє ${options.track}: ${options.status}${options.fraction ? ` (${options.fraction})` : ""}`);
+    console.log(`→ трек ${options.track}: ${options.status}${options.fraction ? ` (${options.fraction})` : ""}`);
 
     await callApi(token, "POST", `${API_ROOT}/${packageName}/edits/${edit.id}:commit`);
-    console.log(`вњ“ СЂРµР»РёР· ${versionCode} РѕРїСѓР±Р»РёРєРѕРІР°РЅ РІ С‚СЂРµРє ${options.track}`);
+    console.log(`✓ релиз ${versionCode} опубликован в трек ${options.track}`);
   } catch (error) {
     try {
       await callApi(token, "DELETE", `${API_ROOT}/${packageName}/edits/${edit.id}`);
     } catch {
-      // edit РјРѕРі СѓР¶Рµ Р·Р°РєРѕРјРјРёС‚РёС‚СЊСЃСЏ РёР»Рё РёСЃС‚РµС‡СЊ вЂ” РїСЂРѕСЃС‚Рѕ РїСЂРѕРґРѕР»Р¶Р°РµРј
+      // edit мог уже закоммититься или истечь — просто продолжаем
     }
     throw error;
   }
 }
 
 main().catch((error) => {
-  console.error(`\nвњ— ${error.message}`);
+  console.error(`\n✗ ${error.message}`);
   process.exit(1);
 });
